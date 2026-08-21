@@ -1,0 +1,135 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <title>Projects</title>
+</head>
+
+<body>
+    <!--Navbar and links-->
+    <header>
+        <div class="container">
+            <!--Main Desktop Version-->
+            <nav id="navbarDesktop">
+                <nav class="navbar">
+                    <ul class="nav-menu">
+                        <li><a href="/Portfolio/Webpage/Home">Home</a></li>
+                        <li><a href="/Portfolio/Webpage/About-Me">About Me</a></li>
+                        <li><a href="/Portfolio/Webpage/Projects" class="navselected">Projects</a></li>
+                        <li><a href="/Portfolio/Webpage/Participations">Participations</a></li>
+                        <div class="contacts">
+                        <li><a href="https://www.linkedin.com/in/tyler-flynn-ab241b241"><img src="/Portfolio/Assets/Images/Logos/Contacts/LinkedIn.png" alt="LinkedIn" width="35" height="35"></a></li>
+                        <li><a href="https://www.youtube.com/@tflynn05"><img src="/Portfolio/Assets/Images/Logos/Contacts/YouTube.png" alt="Youtube" width="55" height="35"></a></li>
+        </div>
+        </ul>
+        </nav>
+        </nav>
+        <!--Hamburger Version for lower resolutions-->
+        <nav id="navHamburger">
+            <div class="hamburgerMenu">
+                <div class="hamburgerIcon" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <div class="menuLinks">
+                    <li><a href="/Portfolio/Webpage/Home">Home</a></li>
+                    <li><a href="/Portfolio/Webpage/About-Me">About Me</a></li>
+                    <li><a href="/Portfolio/Webpage/Projects">Projects</a></li>
+                    <li><a href="/Portfolio/Webpage/Participations">Participations</a></li>
+                </div>
+            </div>
+        </nav>
+        </div>
+    </header>
+    <h1>Projects</h1>
+
+    <!--Projects-->
+    <div class="Projects">
+        <div class="Project-Container">
+            <div class="Project-Title">SubNOTica</div>
+            <div class="Project-Video">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/ZHqs8WrO6eM?si=AE5swXv_uUhxYze-" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="Project-Tag-Container">
+                <ul class="tag" style="background-color: hotpink;">University Project</ul>
+                <ul class="tag" style="background-color: aqua;">Unity</ul>
+                <ul class="tag" style="background-color: grey;">C#</ul>
+            </div>
+            <div class="Description">
+                <p>
+                    This is a project I did at university as part of a prototyping module, the brief was to make a game with a story and as the name of the game suggests I took
+                    heavy inspiration from the game Subnautica and tried to turn it into a 2D Game, this was definitely a challenge but I wanted to push myself as far as I could
+                    so I knew my absolute limit and where my skills lacked, I learnt a lot from this project and it definitely helped me improve my skills in Unity and C#.<br>
+                    The game in it's current state has not seen any more development since the end of the module but I do plan to come back to it in the future and add more features and content,
+                    the current build of the game consists of a custom water physics and waves so I had more customisability but also it kept it lightweight in comparison to the built in
+                    unity bouyancy component, there was no more than what was needed and this was an interesting challenge on it's own but I managed to find out how I could manage it.
+                </p>
+                <p>
+                    Waves were created using square sprites with a sine wave function applied to them to give the illusion of waves, this was a fun challenge to figure out and I am
+                    happy with how it turned out and it looked relatively smooth given they were square sprites. There was a game-breaking bug I encountered because the way the bouyancy worked
+                    meant that if the player were to collide with another object that had bouyancy it wouldn't work as only one seemed to be active on the player at a time, it took me
+                    a week to come to an idea on how to fix this which was storing how many objects the player was colliding with that had the "water" script attached they were colliding
+                    with it, because upon exiting the collision it would think the player was no longer in the water which led to the player falling through the water at out of water speeds.
+                    But with the new fix in place that detected how many instances of the script it was triggering I was able to keep the player swimming as long as the instance count was 1 and
+                    above.
+
+                </p>
+            </div>
+        </div>
+        <div class="Project-Container">
+            <div class="Project-Title">PCG Space Generation</div>
+            <div class="Project-Video">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/Eh44RKQWa3Q?si=MN1YICXC2DDLRRK1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="Project-Tag-Container">
+                <ul class="tag" style="background-color: hotpink;">Personal Project</ul>
+                <ul class="tag" style="background-color: yellow;">Development Ongoing</ul>
+                <ul class="tag" style="background-color: aqua;">Unity</ul>
+                <ul class="tag" style="background-color: grey;">C#</ul>
+                <ul class="tag" style="background-color: lawngreen;">PCG</ul>
+            </div>
+            <div class="Description">
+                <p>
+                    This is a project that is still actively under development but I started to work on it my personal time. This project was ultimately inspired by space games like Outer Wilds, No Mans Sky and Star Citizen,
+                    with their mechanics.
+                    No Mans Sky procedural generation is what led me to want to create procedural generated planetary systems, so far my progress with this is left at the random spawning of spheres utilising a perlin noise map and the reason
+                    for this not being further into development is because I need to learn more optimisation techiques to handle the spawning of the spheres as the generation time causes the project to hitch, freeze or crash due to a nested
+                    loop trying to handle so much data using the CPU. My plan is to load this off to the GPU for faster calculations but further research is required for this.
+
+                </p>
+                <p>
+                    In terms of optimisation for the planets themselves I am thinking of utilising ECS and the authoring and baking processes that can convert a prefab to an entity as I believe this will increase performance drastically because there is less data 
+                    associated with the objects allowing you to have more objects on the screen at once. In combination with this I need to implement some sort of object culling when the camera is not looking in the direction of the objects as this will increase performance as well.
+                </p>
+            </div>
+        </div>
+        <div class="Project-Container">
+            <div class="Project-Title">Tank Simulation</div>
+            <div class="Project-Video">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/6TkAEP273pU?si=kRU6gG4wUabI6f4q" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="Project-Tag-Container">
+                <ul class="tag" style="background-color: hotpink;">University Project</ul>
+                <ul class="tag" style="background-color: aqua;">Unity</ul>
+                <ul class="tag" style="background-color: grey;">C#</ul>
+                <ul class="tag" style="background-color: lawngreen;">Simulation</ul>
+            </div>
+            <div class="Description">
+                <p>
+                    This project was done within my second year in my second semester of university and it shows a tank simulation I had created, the suspension was made from scratch within week 0 - week 1 because I knew it would be difficult
+                    and I didn't want to wait to make it when it released so I ended up making it as soon as I could. This project was enjoyable
+                    with the struggle of trying to calculate every force being applied to the vehicle and where to distribute that force.
+                    <br>A video of this simulation can be found here if the video does not load:
+                    <a href="https://youtu.be/6TkAEP273pU" class="DefaultHyperlinkCol">https://youtu.be/6TkAEP273pU</a>
+
+                </p>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
